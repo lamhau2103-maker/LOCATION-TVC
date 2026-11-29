@@ -1058,7 +1058,7 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
                   Thái Việt Corp
                 </div>
                 <div className="mt-0.5 flex items-center gap-1.5 text-[11px] font-extrabold">
-                  <span className="text-[#0f2a24]">{farms.length} trại</span>
+                  <span className="text-[#0f2a24]">{farms.length} Location</span>
                   <span className="text-emerald-950/30">·</span>
                   <span className="text-[#ea580c]">{chickenCount} gà</span>
                   <span className="text-[#e11d48]">{pigCount} heo</span>
@@ -1125,7 +1125,7 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
               <div className="grid grid-cols-4 gap-2 text-center">
                 <div className="rounded-xl bg-white/75 p-1.5">
                   <div className="text-[10px] font-semibold text-emerald-950/60">
-                    Tổng trại
+                    Location
                   </div>
                   <div className="text-sm font-extrabold text-[#0f2a24]">
                     {farms.length}
@@ -1313,7 +1313,7 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
               <div className="flex flex-wrap items-center gap-3.5 text-xs sm:gap-5">
                 <div>
                   <div className="text-[11px] font-medium text-emerald-950/65">
-                    Tổng trại
+                    Location
                   </div>
                   <div className="text-base font-extrabold text-[#0f2a24] sm:text-lg">
                     <CountUp end={farms.length} />
