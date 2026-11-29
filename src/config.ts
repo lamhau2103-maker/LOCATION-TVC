@@ -81,13 +81,14 @@ export const PRESET_LOCATION_LABELS: string[] = [
 ];
 
 export const APP_CONFIG = {
-  companyName: 'Công Ty Cổ Phần Thái Việt Corporation',
+  companyName: 'CÔNG TY CỔ PHẦN THÁI VIỆT CORPORATION',
   documentTitle: 'LOCATION THAI VIET CORPORATION',
   companyTagline: 'HỆ THỐNG TRANG TRẠI CHĂN NUÔI SINH THÁI & AN TOÀN SINH HỌC 3D',
   companyVersion: 'NỀN TẢNG BẢN ĐỒ ĐỊA HÌNH 3D & ĐỒNG BỘ GOOGLE MY MAPS',
 
-  // Đường dẫn logo chính thức trong thư mục public/logo.png
-  logoUrl: '/logo.png',
+  // Đường dẫn logo chính thức Thái Việt Corporation
+  logoUrl:
+    '/assets/aistudio/23-logo-thai-viet-corporation-removebg-preview__1__370dbc13.png',
 
   // Bán kính an toàn sinh học mặc định (đơn vị: mét)
   defaultBiosecurityRadiusMeters: 500,

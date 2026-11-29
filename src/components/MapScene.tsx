@@ -4582,17 +4582,17 @@ export const MapScene = React.forwardRef<MapSceneHandle, MapSceneProps>(
               [
                 {
                   key: 'street' as MapStyleMode,
-                  label: 'Đường',
+                  label: 'Street',
                   icon: <MapIcon className="h-3.5 w-3.5 shrink-0" />,
                 },
                 {
                   key: 'terrain' as MapStyleMode,
-                  label: 'Địa hình',
+                  label: 'Terrain',
                   icon: <Mountain className="h-3.5 w-3.5 shrink-0" />,
                 },
                 {
                   key: 'satellite' as MapStyleMode,
-                  label: 'Vệ tinh',
+                  label: 'Satellite',
                   icon: <Satellite className="h-3.5 w-3.5 shrink-0" />,
                 },
               ] as const

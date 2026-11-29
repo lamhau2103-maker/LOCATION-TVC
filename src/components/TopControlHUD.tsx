@@ -573,12 +573,12 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
               className="inline-flex items-center gap-1 rounded-full bg-[#2b8fd0]/10 px-2.5 py-1 text-[11px] font-extrabold text-[#2b8fd0] hover:bg-[#2b8fd0]/20 cursor-pointer"
             >
               <Globe2 className="h-3 w-3" />
-              <span>Về địa cầu 3D</span>
+              <span>Globe View</span>
             </button>
           )}
         </div>
 
-        {/* Segmented Nền bản đồ: Bản đồ đường | Địa hình | Vệ tinh */}
+        {/* Segmented Nền bản đồ: Street | Terrain | Satellite */}
         <div className="grid grid-cols-3 gap-1 rounded-xl border border-emerald-950/10 bg-emerald-950/[0.04] p-1">
           <button
             type="button"
@@ -590,7 +590,7 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
             }`}
           >
             <Map className="h-3.5 w-3.5 shrink-0" />
-            <span>Đường</span>
+            <span>Street</span>
           </button>
 
           <button
@@ -603,7 +603,7 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
             }`}
           >
             <Mountain className="h-3.5 w-3.5 shrink-0" />
-            <span>Địa hình</span>
+            <span>Terrain</span>
           </button>
 
           <button
@@ -616,7 +616,7 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
             }`}
           >
             <Satellite className="h-3.5 w-3.5 shrink-0" />
-            <span>Vệ tinh</span>
+            <span>Satellite</span>
           </button>
         </div>
 
@@ -868,14 +868,14 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
             <button
               type="button"
               onClick={stage === 'map' ? onBackToGlobe : onFlyOverview}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white bg-white p-1 shadow-xs cursor-pointer"
+              className="flex h-9 w-11 shrink-0 items-center justify-center rounded-xl border border-white bg-white px-1 py-0.5 shadow-xs cursor-pointer"
             >
               {!logoError ? (
                 <img
                   src={logoUrl}
                   alt={companyName}
                   onError={() => setLogoError(true)}
-                  className="h-full w-full object-contain"
+                  className="h-full w-full object-contain select-none"
                 />
               ) : (
                 <Globe2 className="h-4 w-4 text-[#2b8fd0]" />
@@ -885,7 +885,7 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
             <div className="h-4 w-px shrink-0 bg-emerald-950/15" />
 
             <span className="shrink-0 text-[11px] font-extrabold whitespace-nowrap text-[#0f2a24]">
-              {farms.length} trại
+              {farms.length} Location
             </span>
           </div>
 
@@ -939,11 +939,11 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
                 setIsMobileSearchExpanded(false);
                 onResetToInitial();
               }}
-              title="Góc nhìn địa cầu"
+              title="Globe View"
               className="flex h-9 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#2b8fd0] to-[#10b981] px-3 text-xs font-extrabold text-white shadow-sm cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              <span className="hidden md:inline">Góc nhìn địa cầu</span>
+              <span className="hidden md:inline">Globe View</span>
             </button>
 
             <button
@@ -1033,17 +1033,15 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
               <button
                 type="button"
                 onClick={stage === 'map' ? onBackToGlobe : onFlyOverview}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white bg-white p-1 shadow-xs ring-1 ring-[#2b8fd0]/20"
+                className="flex h-11 w-[54px] shrink-0 items-center justify-center rounded-xl border border-white bg-white px-1 py-0.5 shadow-xs ring-1 ring-[#2b8fd0]/20"
               >
                 {!logoError ? (
-                  <div className="h-full w-full overflow-hidden">
-                    <img
-                      src={logoUrl}
-                      alt={companyName}
-                      onError={() => setLogoError(true)}
-                      className="h-[132%] w-full object-cover object-top"
-                    />
-                  </div>
+                  <img
+                    src={logoUrl}
+                    alt={companyName}
+                    onError={() => setLogoError(true)}
+                    className="h-full w-full object-contain select-none"
+                  />
                 ) : (
                   <Globe2 className="h-5 w-5 text-[#2b8fd0]" />
                 )}
@@ -1055,13 +1053,13 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
                 className="min-w-0 text-left"
               >
                 <div className="font-display truncate text-xs font-extrabold text-[#0f2a24]">
-                  Thái Việt Corp
+                  {companyName}
                 </div>
                 <div className="mt-0.5 flex items-center gap-1.5 text-[11px] font-extrabold">
                   <span className="text-[#0f2a24]">{farms.length} Location</span>
                   <span className="text-emerald-950/30">·</span>
-                  <span className="text-[#ea580c]">{chickenCount} gà</span>
-                  <span className="text-[#e11d48]">{pigCount} heo</span>
+                  <span className="text-[#ea580c]">{chickenCount} Chicken</span>
+                  <span className="text-[#e11d48]">{pigCount} Pig</span>
                   {isMobileStatsExpanded ? (
                     <ChevronUp className="h-3 w-3 text-[#2b8fd0]" />
                   ) : (
@@ -1133,7 +1131,7 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
                 </div>
                 <div className="rounded-xl bg-white/75 p-1.5">
                   <div className="text-[10px] font-semibold text-[#ea580c]">
-                    Trại gà
+                    Chicken Farm
                   </div>
                   <div className="text-sm font-extrabold text-[#ea580c]">
                     {chickenCount}
@@ -1141,7 +1139,7 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
                 </div>
                 <div className="rounded-xl bg-white/75 p-1.5">
                   <div className="text-[10px] font-semibold text-[#e11d48]">
-                    Trại heo
+                    Pig Farm
                   </div>
                   <div className="text-sm font-extrabold text-[#e11d48]">
                     {pigCount}
@@ -1149,7 +1147,7 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
                 </div>
                 <div className="rounded-xl bg-white/75 p-1.5">
                   <div className="text-[10px] font-semibold text-[#0d9488]">
-                    Khác
+                    Other
                   </div>
                   <div className="text-sm font-extrabold text-[#0d9488]">
                     {otherCount}
@@ -1241,7 +1239,7 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
                   className="flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2b8fd0] to-[#10b981] px-5 text-xs font-extrabold tracking-wide text-white shadow-lg"
                 >
                   <RotateCcw className="h-4 w-4" />
-                  <span>Góc nhìn địa cầu</span>
+                  <span>Globe View</span>
                 </button>
               </>
             )}
@@ -1286,17 +1284,15 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
                       ? 'Về địa cầu 3D tự xoay'
                       : 'Xem bản đồ chi tiết'
                   }
-                  className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[14px] border border-white/95 bg-white/90 p-1.5 shadow-[0_6px_16px_rgba(43,143,208,0.18)] ring-1 ring-[#2b8fd0]/20 cursor-pointer lg:h-[46px] lg:w-[46px]"
+                  className="flex h-[52px] w-[66px] shrink-0 items-center justify-center rounded-[14px] border border-white/95 bg-white/95 px-1.5 py-1 shadow-[0_6px_16px_rgba(43,143,208,0.18)] ring-1 ring-[#2b8fd0]/20 cursor-pointer lg:h-[56px] lg:w-[72px]"
                 >
                   {!logoError ? (
-                    <div className="h-full w-full overflow-hidden">
-                      <img
-                        src={logoUrl}
-                        alt={companyName}
-                        onError={() => setLogoError(true)}
-                        className="h-[132%] w-full object-cover object-top select-none"
-                      />
-                    </div>
+                    <img
+                      src={logoUrl}
+                      alt={companyName}
+                      onError={() => setLogoError(true)}
+                      className="h-full w-full object-contain select-none"
+                    />
                   ) : (
                     <Globe2 className="h-6 w-6 text-[#2b8fd0]" />
                   )}
@@ -1330,7 +1326,7 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
                     />
                     <div>
                       <div className="text-[10px] font-semibold text-[#ea580c]">
-                        Trại gà
+                        Chicken Farm
                       </div>
                       <div className="text-sm font-extrabold text-[#ea580c]">
                         <CountUp end={chickenCount} />
@@ -1345,7 +1341,7 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
                     />
                     <div>
                       <div className="text-[10px] font-semibold text-[#e11d48]">
-                        Trại heo
+                        Pig Farm
                       </div>
                       <div className="text-sm font-extrabold text-[#e11d48]">
                         <CountUp end={pigCount} />
@@ -1360,7 +1356,7 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
                     />
                     <div>
                       <div className="text-[10px] font-semibold text-[#0d9488]">
-                        Khác
+                        Other
                       </div>
                       <div className="text-sm font-extrabold text-[#0d9488]">
                         <CountUp end={otherCount} />
@@ -1375,16 +1371,16 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
 
                     <div className="hidden lg:block">
                       <div className="text-[11px] font-medium text-emerald-950/65">
-                        Tổng khoảng cách
+                        Total Distance
                       </div>
                       <div className="text-base font-extrabold text-[#2b8fd0]">
                         {isCalculatingDistances ? (
                           <span className="text-xs font-bold text-[#2b8fd0]/85">
-                            Đang tính...
+                            Calculating...
                           </span>
                         ) : nonHubFarms.length > 0 && validDistanceCount === 0 ? (
                           <span className="text-xs font-bold text-emerald-950/55">
-                            Chưa có dữ liệu
+                            No data
                           </span>
                         ) : (
                           <CountUp
@@ -1401,7 +1397,7 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
             </div>
           </motion.div>
 
-          {/* Khối Phải: 3 nút chính ("Trở về ban đầu", nút tròn La bàn, nút tròn ⚙ "Tùy chỉnh" + huy hiệu "QUẢN TRỊ") */}
+          {/* Khối Phải: 3 nút chính ("Globe View", nút tròn La bàn, nút tròn ⚙ "Tùy chỉnh" + huy hiệu "QUẢN TRỊ") */}
           <motion.div
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -1413,7 +1409,7 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
             }}
             className="pointer-events-auto flex items-center gap-2.5"
           >
-            {/* 1. Nút chính nổi bật: Trở về ban đầu (cao 44px chuẩn chạm) */}
+            {/* 1. Nút chính nổi bật: Globe View (cao 44px chuẩn chạm) */}
             <motion.button
               type="button"
               whileHover={{ y: -2 }}
@@ -1423,11 +1419,11 @@ export const TopControlHUD: React.FC<TopControlHUDProps> = ({
                 setIsMobileSearchExpanded(false);
                 onResetToInitial();
               }}
-              title="Đóng thẻ thông tin, bật lại đủ 3 bộ lọc và đưa camera về góc nhìn tổng quan ban đầu"
+              title="Switch to 3D Globe View"
               className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-[#2b8fd0] to-[#10b981] px-4 text-xs font-extrabold tracking-wide whitespace-nowrap text-white shadow-[0_8px_20px_rgba(43,143,208,0.3)] transition-all cursor-pointer"
             >
               <RotateCcw className="h-4 w-4" />
-              <span>Góc nhìn địa cầu</span>
+              <span>Globe View</span>
             </motion.button>
 
             {/* 2. Nút tròn La bàn (44x44px) */}

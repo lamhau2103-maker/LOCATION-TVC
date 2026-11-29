@@ -834,20 +834,23 @@ function drawInnerPictogram2D(
       ctx.beginPath();
       ctx.arc(32, 23.8, 15.2, 0, Math.PI * 2);
       ctx.clip();
-      // Cắt 78% phần trên của logo để tập trung rõ vào biểu tượng Hoa sen Thái Việt
+      // Vẽ toàn bộ logo chuẩn Thái Việt đúng tỷ lệ gốc (không cắt xén hay kéo méo)
       const srcW = cachedHubLogoImage.naturalWidth;
-      const srcH = cachedHubLogoImage.naturalHeight * 0.78;
-      const drawSize = 27.5;
+      const srcH = cachedHubLogoImage.naturalHeight;
+      const maxBox = 26.5;
+      const ratio = srcW / Math.max(1, srcH);
+      const drawW = ratio >= 1 ? maxBox : maxBox * ratio;
+      const drawH = ratio >= 1 ? maxBox / ratio : maxBox;
       ctx.drawImage(
         cachedHubLogoImage,
         0,
         0,
         srcW,
         srcH,
-        32 - drawSize / 2,
-        23.8 - drawSize / 2 + 0.5,
-        drawSize,
-        drawSize
+        32 - drawW / 2,
+        23.8 - drawH / 2,
+        drawW,
+        drawH
       );
       ctx.restore();
     } else {

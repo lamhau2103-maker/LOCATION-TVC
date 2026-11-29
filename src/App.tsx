@@ -11,7 +11,7 @@ import React, {
   useState,
 } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, Sparkles } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import {
   APP_CONFIG,
   DEFAULT_MARKER_SCALE_PERCENT,
@@ -320,19 +320,20 @@ export default function App() {
   // 1. Giai đoạn trải nghiệm: loading ngắn (< 2s) -> mở thẳng vào địa cầu tự xoay ('globe') -> bản đồ ('map')
   const [stage, setStage] = useState<AppStage>('loading');
 
-  // 2. Đường dẫn Logo (ưu tiên logo tuỳ chỉnh lưu trong localStorage nếu có, mặc định "/logo.png")
+  // 2. Đường dẫn Logo (ưu tiên logo tuỳ chỉnh lưu trong localStorage nếu có, mặc định là logo chuẩn Thái Việt)
   const [logoUrl, setLogoUrl] = useState<string>(() => {
     try {
-      return (
-        localStorage.getItem(APP_CONFIG.customLogoStorageKey) ||
-        APP_CONFIG.logoUrl
-      );
+      const saved = localStorage.getItem(APP_CONFIG.customLogoStorageKey);
+      if (saved && saved !== '/logo.png') {
+        return saved;
+      }
+      return APP_CONFIG.logoUrl;
     } catch {
       return APP_CONFIG.logoUrl;
     }
   });
 
-  // Cập nhật document.title và cắt phần Hoa sen phía trên (~78%) của logo làm Favicon
+  // Cập nhật document.title và vẽ Logo chuẩn đúng tỷ lệ làm Favicon
   useEffect(() => {
     document.title = APP_CONFIG.documentTitle;
 
@@ -346,18 +347,16 @@ export default function App() {
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
-        // Chỉ cắt lấy 76% phần hoa sen phía trên của ảnh logo để làm favicon rõ nét
-        const sourceHeight = img.height * 0.76;
+        const maxDim = 56;
+        const ratio = img.width / Math.max(1, img.height);
+        const drawW = ratio >= 1 ? maxDim : maxDim * ratio;
+        const drawH = ratio >= 1 ? maxDim / ratio : maxDim;
         ctx.drawImage(
           img,
-          0,
-          0,
-          img.width,
-          sourceHeight,
-          4,
-          4,
-          56,
-          56
+          (64 - drawW) / 2,
+          (64 - drawH) / 2,
+          drawW,
+          drawH
         );
 
         const faviconEl = document.getElementById(
@@ -367,7 +366,7 @@ export default function App() {
           faviconEl.href = canvas.toDataURL('image/png');
         }
       } catch {
-        // Giữ nguyên /logo.png nếu trình duyệt chặn canvas
+        // Giữ nguyên favicon mặc định nếu trình duyệt chặn canvas
       }
     };
     img.src = logoUrl;
@@ -2344,15 +2343,7 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Gợi ý thao tác nhanh ở góc phải dưới khi đang ở Bản đồ */}
-      {stage === 'map' && !selectedFarm && !isHubSelected && (
-        <div className="glass-panel pointer-events-none fixed right-4 bottom-3 z-20 hidden items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-semibold text-[#0f2a24]/80 lg:flex">
-          <Sparkles className="h-3.5 w-3.5 text-[#2b8fd0]" />
-          <span>
-            Bấm vào Nhà Máy Cám để hiện đường kết nối · Bấm Ghim trang trại để xem chi tiết
-          </span>
-        </div>
-      )}
+
 
       {/* Bảng gỡ lỗi tạm thời khi có ?debug=1 trên URL */}
       {isDebugMode && (

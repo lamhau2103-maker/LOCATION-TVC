@@ -1691,7 +1691,7 @@ export const FarmDetailCard: React.FC<FarmDetailCardProps> = ({
                   src={logoUrl}
                   alt={APP_CONFIG.companyName}
                   onError={() => setLogoError(true)}
-                  className="h-4 w-auto object-contain select-none"
+                  className="h-5 w-auto object-contain select-none"
                 />
               )}
               <span className="text-[10px] font-bold tracking-wide text-[#0f2a24]">
@@ -2086,16 +2086,14 @@ export const HubDetailCard: React.FC<HubDetailCardProps> = ({
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-[#facc15] bg-white p-1.5 shadow-[0_6px_18px_rgba(250,204,21,0.35)]">
+            <div className="flex h-12 w-[60px] shrink-0 items-center justify-center rounded-2xl border-2 border-[#facc15] bg-white px-1.5 py-1 shadow-[0_6px_18px_rgba(250,204,21,0.35)]">
               {!logoError ? (
-                <div className="h-full w-full overflow-hidden">
-                  <img
-                    src={logoUrl}
-                    alt={centralHub.name}
-                    onError={() => setLogoError(true)}
-                    className="h-[132%] w-full object-cover object-top select-none"
-                  />
-                </div>
+                <img
+                  src={logoUrl}
+                  alt={centralHub.name}
+                  onError={() => setLogoError(true)}
+                  className="h-full w-full object-contain select-none"
+                />
               ) : (
                 <CuteCategoryIcon category="hub" className="h-8 w-8" />
               )}
